@@ -82,10 +82,12 @@ A few milestones:
 ** First version to support HDDs up to 7.84GB with 2GB partitions
 
 DOS 5 is the last version for which Microsoft and IBM shared code.
-From this point, Microsoft MS-DOS and IBM PC DOS are developed independently and start to diverge.
+From this point, Microsoft MS-DOS and IBM PC DOS were developed independently and started to diverge.
 
 === Microsoft MS-DOS 6+
-* *MS-DOS 6.0* included an updated HIMEM.SYS XMS 3.x driver with support for up to 64MB RAM
+* *MS-DOS 6.0*
+** included an updated HIMEM.SYS XMS 3.x driver with support for up to 64MB RAM
+** includes MSCDEX
 * *MS-DOS 7.0* (included with Windows 95 and 95A)
 ** First version to support VFAT
 ** First version to allow up to 4GB RAM

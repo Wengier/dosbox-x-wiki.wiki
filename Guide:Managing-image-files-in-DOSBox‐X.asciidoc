@@ -742,7 +742,7 @@ hdiutil detach /dev/disk6
 ....
 
 == CD-ROM or DVD images
-DOSbox-X supports CD-ROM or DVD image files with the ISO-9660 (or High-Sierra) filesystem in `.ISO`, `.CUE`+`.BIN`, `.MDF` or `.CHD` image format.
+DOSbox-X supports CD-ROM or DVD image files with the High-Sierra or ISO-9660 filesystems in `.ISO`, `.CUE`+`.BIN`, `.MDF` or `.CHD` image format.
 
 By default, ISO-9660 Level 1 is used, which is limited to traditional DOS 8.3 character filenames.
 When emulating DOS version 7.0 or later (or `lfn=true` is set in the DOSBox-X config file), ISO-9660 Level 2 is supported with up to 31 character filenames.
@@ -829,6 +829,18 @@ You can substitute `oakcdrom.sys` and `mscdex.exe` with their FreeDOS equivalent
 
 The ``/L:D`` option will cause MSCDEX to use the D: drive letter for the CD-ROM, adjust as needed.
 
+=== Using DAEMON Tools
+In short don't. If you have a CD-ROM image file, please mount it directly with the DOSBox-X provided `imgmount` command.
+Do not use DAEMON Tools either on the Windows host or inside DOSBox-X to provide a virtual CD-ROM.
+
+DAEMON Tools can cause weird problems that do not happen when mounting the CD-ROM image file using the DOSBox-X provided `imgmount` command.
+
+=== Mounting a real CD-ROM
+While it is possible to `mount` a real CD-ROM disc inside DOSBox-X that is mounted on the host, it is not recommended.
+Doing so will cause a loss of information, for instance some low-level data or redbook audio data will not be available to DOSBox-X which for some games or applications can cause problems.
+
+It is recommended to convert the CD-ROM to a supported image file format and `imgmount` that instead.
+
 === Mounting multiple CD or DVD images
 Some DOS programs or games came on multiple CD or DVDs, for this purpose it is possible to mount multiple images on one drive letter and swap between them.
 e.g.
@@ -858,7 +870,7 @@ All the other mount options are host folder mounts.
 Select the Drive menu, and a suitable drive letter, and "Mount disk image". Now a file browser will allow you to select an image file.
 
 === Unmounting CD or DVD images
-CD or DVD images can be unmounted using the ``-u`` flag. e.g.
+CD or DVD images can be unmounted using the ``-u`` flag. e.g
 
 [source, console]
 ....
@@ -933,11 +945,15 @@ Alternatively there is link:https://wincdemu.sysprogs.org/[WinCDEmu] which can m
 
 Programs like 7-Zip, WinRAR and WinZIP can also extract the contents of a ISO file
 
+NOTE: according to some reports, Windows 10 and later has issues mounting CD-ROMs in the early High Sierra format.
+
 === Using CD or DVD images in macOS
 You can mount ISO image files with the extension `.ISO` in macOS from the Finder by double-clicking on it.
 You can unmount it by clicking on the "Eject" button next to it in the Finder.
 
 ISO images can also be opened in macOS from the Terminal using `hdiutil`.
+
+NOTE: according to some reports, current macOS versions have issues mounting CD-ROMs in the early High Sierra format.
 
 == Copying files into or out of image files from DOSBox-X
 If you need to copy files into, or out of an image file, this can be done from the DOSBox-X integrated DOS.
