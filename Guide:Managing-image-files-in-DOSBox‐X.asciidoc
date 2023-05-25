@@ -13,7 +13,7 @@ toc::[]
 DOSBox-X supports three categories of image files;
 
 * Diskette (floppy disk) images
-* Harddisk images
+* Hard disk images
 * CD-ROM or DVD images
 
 TIP: Whenever this guide mentions mounting an image file, such as `disk.ima`, `hdd.img` or `cdrom.iso`, those are files on your host filesystem.
@@ -50,6 +50,7 @@ Some examples of diskette image files that DOSBox-X **does not** support:
 * link:https://github.com/joncampbell123/dosbox-x/issues/711[ImageDisk] (`.IMD`)
 * Interchangeable Preservation Format (`.IPF`)
 * KryoFlux Stream files (`.RAW`)
+* SuperCard Pro (`.SCP`)
 * Teledisk (`.TD0`)
 * Transcopy (`.TC`)
 
